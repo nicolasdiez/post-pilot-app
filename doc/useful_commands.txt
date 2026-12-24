@@ -122,7 +122,7 @@ sudo docker logs --tail 200 CONTAINER_NAME
 sudo nano /etc/google-cloud-ops-agent/config.yaml
 
 
-# clean
+# CLEAN CONTAINERS
 
 # clean up all resources
 docker system prune -a --volumes
@@ -177,8 +177,10 @@ sudo apt install -y procps && top -b -n1 | head -n 20
 ps aux --sort=-%cpu | head -n 20 
 ps aux --sort=-%mem | head -n 20
 
+# Resumen de recursos usados en la VM
+echo -e "\n=== RECURSOS EN USO ===" && free | awk '/Mem/{printf "Memoria RAM: %.2f%%\n", $3/$2*100}' && top -bn1 | grep "Cpu(s)" | sed "s/.*, *\([0-9.]*\)%* id.*/\1/" | awk '{printf "Procesador (CPU): %.2f%%\n\n", 100 - $1}'
 
-# ops agent
+# OPS AGENT
 
 # restart ops agent
 sudo systemctl restart google-cloud-ops-agent
