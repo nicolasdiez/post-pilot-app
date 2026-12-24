@@ -57,15 +57,22 @@ This strict boundary management ensures that the core business logic remains com
   * **External APIs:** Twitter publication clients, YouTube video clients, and Whisper ASR transcription services.
 
 ### 💻 Tech Stack & Infrastructure
-
-* **Backend & API:** Python 3.10+, **FastAPI** (Web Framework), **Uvicorn** (ASGI Web Server), **Pydantic** (Data Validation & Serialization).
-* **Task Orchestration:** **AsyncIOScheduler** (Advanced Python Scheduler) managing the asynchronous execution of the different background pipelines.
-* **Database:** **MongoDB** (NoSQL) & Vector Storage for semantic search.
-* **AI & Machine Learning:** OpenAI API, Google Gemini API, Whisper ASR, Custom RAG architecture.
-* **Security:** JWT (JSON Web Tokens) for authentication, Password Hashing, AES Encryption for API keys.
-* **DevOps & Deployment:** * Containerized with **Docker**.
-  * CI/CD pipelines managed via **GitHub Actions**, deploying automatically to a **Self-Hosted Linux VM (Google Cloud Platform)** via direct Docker runtime management.
+* **AI & Machine Learning:** **LLM Orchestration** (GPT, Gemini), **Custom RAG**, **Output Guardrails**, Vector Embeddings, Prompt Engineering (Few-shot Prompting), **Pydantic** (Structured outputs), Whisper ASR.
+* **Backend & API:** Python 3.10+, FastAPI (Web Framework), Uvicorn (ASGI Web Server), Pydantic (Data Validation & Serialization).
+* **Task Orchestration:** **APScheduler** (AsyncIOScheduler) managing the asynchronous execution of the different background pipelines.
+* **Database:** **MongoDB** (NoSQL) & **Vector Storage** for semantic search, PyMongo, Document-based Data Modeling.
+* **Security & Auth:** **JWT** (JSON Web Tokens) for authentication, Password Hashing, AES Encryption for API keys, OAuth 1 / OAuth 2.
+* **Testing:** Pytest.
+* **External Integrations:**
+  * **Data Ingestion:** YouTube Data API v3.
+  * **Transcript Extraction:** youtube-transcript-api.
+  * **Social Media Integration:** Twitter/X API (OAuth).
+  * **Social Media Metrics:** Apify.
+* **DevOps & Deployment:**
+  * Containerized with **Docker**.
+  * **CI/CD** pipelines managed via **GitHub Actions**, deploying automatically to a **Self-Hosted Linux VM (Google Cloud Platform)** via direct Docker runtime management.
   * **Kubernetes-ready:** Includes full K8s manifests (`deployment`, `service`, `ingress`, `configmap`) ready for future horizontal scaling.
+
 ---
 
 ## 🚀 Getting Started
